@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Export Historique</title>
+</head>
+<body>
+    <h1>📤 Export de l'Historique</h1>
+    
+    <form method="post">
+        {% csrf_token %}
+        
+        <div>
+            <label>Date début:</label>
+            <input type="date" name="date_debut" required>
+        </div>
+        
+        <div>
+            <label>Date fin:</label>
+            <input type="date" name="date_fin" required>
+        </div>
+        
+        <div>
+            <label>Type d'action:</label>
+            <select name="filtre_type">
+                <option value="">Tous</option>
+                <option value="CREATE">Création</option>
+                <option value="UPDATE">Modification</option>
+                <option value="DELETE">Suppression</option>
+            </select>
+        </div>
+        
+        <div>
+            <label>Table:</label>
+            <select name="filtre_table">
+                <option value="">Toutes</option>
+                <option value="Article">Articles</option>
+                <option value="Lot">Lots</option>
+                <option value="Utilisateur">Utilisateurs</option>
+            </select>
+        </div>
+        
+        <button type="submit">📥 Exporter en CSV</button>
+    </form>
+    
+    <p><a href="/admin/gestion_stock/historiqueaction/">↩ Retour à l'historique</a></p>
+</body>
+</html>

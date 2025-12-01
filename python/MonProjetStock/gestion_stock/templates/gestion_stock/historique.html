@@ -1,0 +1,42 @@
+{% extends "admin/base_site.html" %}
+
+{% block content %}
+<h1>Historique des données</h1>
+
+<!-- Liste déroulante pour choisir le modèle -->
+<form method="get">
+    <label for="model">Choisir l'historique :</label>
+    <select name="model" id="model" onchange="this.form.submit()">
+        <option value="">-- Sélectionner un modèle --</option>
+        {% for m in models %}
+            <option value="{{ m }}" {% if selection == m %}selected{% endif %}>{{ m }}</option>
+        {% endfor %}
+    </select>
+</form>
+
+<hr>
+
+<!-- Affichage des objets filtrés -->
+{% if objets %}
+    <table class="adminlist">
+        <thead>
+            <tr>
+                {% for f in fields %}
+                    <th>{{ f }}</th>
+                {% endfor %}
+            </tr>
+        </thead>
+        <tbody>
+            {% for obj in objets %}
+                <tr>
+                    {% for val in obj %}
+                        <td>{{ val }}</td>
+                    {% endfor %}
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% else %}
+    <p>Aucun historique à afficher pour le modèle sélectionné.</p>
+{% endif %}
+{% endblock %}

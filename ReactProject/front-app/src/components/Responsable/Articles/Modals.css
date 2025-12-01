@@ -1,0 +1,276 @@
+/* Modals.css */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  padding: 20px;
+}
+
+.modal-content {
+  background: white;
+  border-radius: 8px;
+  max-width: 600px;
+  width: 100%;
+  max-height: 80vh;
+  overflow-y: auto;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.large-modal {
+  max-width: 800px;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  border-bottom: 1px solid #e1e8ed;
+}
+
+.modal-header h2 {
+  margin: 0;
+  color: #2c3e50;
+}
+
+.btn-close {
+  background: none;
+  border: none;
+  font-size: 1.5em;
+  cursor: pointer;
+  color: #7f8c8d;
+}
+
+.btn-close:hover {
+  color: #e74c3c;
+}
+
+.modal-body {
+  padding: 20px;
+}
+
+.modal-footer {
+  padding: 20px;
+  border-top: 1px solid #e1e8ed;
+  text-align: right;
+}
+
+.btn-primary {
+  background: #3498db;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.btn-primary:hover {
+  background: #2980b9;
+}
+
+/* Classes ABC */
+.classes-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin: 15px 0;
+}
+
+.classe-item {
+  padding: 15px;
+  border-radius: 8px;
+  text-align: center;
+  color: white;
+  font-weight: bold;
+}
+
+.classe-a { background: #e74c3c; }
+.classe-b { background: #f39c12; }
+.classe-c { background: #27ae60; }
+
+.classe-label {
+  display: block;
+  font-size: 0.9em;
+  opacity: 0.9;
+}
+
+.classe-count {
+  display: block;
+  font-size: 1.5em;
+  margin-top: 5px;
+}
+
+.classe-badge {
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 0.8em;
+  font-weight: bold;
+  color: white;
+}
+
+/* Stats */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 15px;
+  margin: 15px 0;
+}
+
+.stat-card {
+  padding: 15px;
+  border-radius: 8px;
+  text-align: center;
+  background: #f8f9fa;
+  border: 1px solid #e1e8ed;
+}
+
+.stat-card.classe-a { background: #e74c3c; color: white; }
+.stat-card.classe-b { background: #f39c12; color: white; }
+.stat-card.classe-c { background: #27ae60; color: white; }
+
+.stat-number {
+  display: block;
+  font-size: 1.8em;
+  font-weight: bold;
+}
+
+.stat-label {
+  display: block;
+  font-size: 0.9em;
+  margin-top: 5px;
+}
+
+/* Tables */
+.table-container {
+  overflow-x: auto;
+  margin: 15px 0;
+}
+
+.results-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+}
+
+.results-table th,
+.results-table td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid #e1e8ed;
+}
+
+.results-table th {
+  background: #34495e;
+  color: white;
+  font-weight: 600;
+}
+
+.results-table tr:hover {
+  background: #f8f9fa;
+}
+
+.number-cell {
+  text-align: right;
+  font-family: monospace;
+}
+
+/* Articles list */
+.articles-list {
+  max-height: 200px;
+  overflow-y: auto;
+  border: 1px solid #e1e8ed;
+  border-radius: 5px;
+  padding: 10px;
+}
+
+.article-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px;
+  border-bottom: 1px solid #f1f2f6;
+}
+
+.article-item:last-child {
+  border-bottom: none;
+}
+
+.article-name {
+  flex: 1;
+}
+
+.more-items {
+  text-align: center;
+  font-style: italic;
+  color: #7f8c8d;
+  margin: 10px 0;
+}
+
+/* Success message */
+.success-message {
+  background: #d4edda;
+  color: #155724;
+  padding: 15px;
+  border-radius: 5px;
+  margin-bottom: 20px;
+  border: 1px solid #c3e6cb;
+}
+
+/* Method explanations */
+.method-explanations {
+  background: #f8f9fa;
+  padding: 15px;
+  border-radius: 5px;
+  border-left: 4px solid #3498db;
+}
+
+.method-item {
+  margin-bottom: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #e1e8ed;
+}
+
+.method-item:last-child {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.methode-badge {
+  background: #3498db;
+  color: white;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 0.8em;
+  font-weight: bold;
+}
+
+/* Sections */
+.stats-section,
+.classes-section,
+.details-section,
+.summary-section,
+.valorisation-results,
+.explanations {
+  margin-bottom: 25px;
+}
+
+.stats-section h3,
+.classes-section h3,
+.details-section h3,
+.summary-section h3,
+.valorisation-results h3,
+.explanations h3 {
+  color: #2c3e50;
+  margin-bottom: 15px;
+  border-bottom: 2px solid #3498db;
+  padding-bottom: 5px;
+}

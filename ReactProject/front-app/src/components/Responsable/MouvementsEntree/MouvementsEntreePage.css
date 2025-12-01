@@ -1,0 +1,40 @@
+.mouvements-entree-page {
+    min-height: 100vh;
+    background: #f8f9fa;
+}
+
+.mouvements-entree-page-container {
+    padding: 2rem;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* Animation entre les vues */
+.view-transition-enter {
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+.view-transition-enter-active {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.view-transition-exit {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.view-transition-exit-active {
+    opacity: 0;
+    transform: translateY(-20px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .mouvements-entree-page-container {
+        padding: 1rem;
+    }
+}

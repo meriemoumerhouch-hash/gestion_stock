@@ -1,0 +1,363 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Responsable Magasin</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f5f7fa;
+            padding: 20px;
+        }
+
+        .dashboard-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            color: #1a202c;
+            margin-bottom: 30px;
+            font-size: 28px;
+        }
+
+        /* KPIs Grid */
+        .kpis-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .kpi-card {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .kpi-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .kpi-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .kpi-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .kpi-icon.green { background: #dcfce7; color: #16a34a; }
+        .kpi-icon.blue { background: #dbeafe; color: #2563eb; }
+        .kpi-icon.orange { background: #fed7aa; color: #ea580c; }
+        .kpi-icon.purple { background: #e9d5ff; color: #9333ea; }
+
+        .kpi-header h3 {
+            font-size: 14px;
+            color: #6b7280;
+            font-weight: 500;
+        }
+
+        .kpi-value {
+            font-size: 36px;
+            font-weight: bold;
+            color: #1a202c;
+            margin: 12px 0;
+        }
+
+        .kpi-change {
+            font-size: 13px;
+            color: #6b7280;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .kpi-change.positive { color: #16a34a; }
+        .kpi-change.negative { color: #dc2626; }
+        .kpi-change.critical { color: #ef4444; font-weight: 600; }
+
+        /* Dashboard Grid */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        @media (max-width: 1024px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .dashboard-section {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .dashboard-section h2 {
+            font-size: 18px;
+            color: #1a202c;
+            margin-bottom: 8px;
+        }
+
+        .section-subtitle {
+            font-size: 13px;
+            color: #6b7280;
+            margin-bottom: 20px;
+        }
+
+        /* Stock Famille */
+        .stock-famille {
+            margin: 20px 0;
+        }
+
+        .famille-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #374151;
+        }
+
+        .famille-header .famille-nom {
+            font-size: 14px;
+        }
+
+        .famille-header .famille-valeur {
+            font-size: 14px;
+            color: #1a202c;
+        }
+
+        .progress-bar {
+            height: 10px;
+            background: #e5e7eb;
+            border-radius: 5px;
+            overflow: hidden;
+            margin-bottom: 6px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #3b82f6 0%, #2563eb 100%);
+            transition: width 0.3s ease;
+        }
+
+        .famille-details {
+            font-size: 12px;
+            color: #9ca3af;
+        }
+
+        /* Alertes */
+        .alerte-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 16px;
+            margin: 12px 0;
+            border-radius: 8px;
+            background: #f9fafb;
+            border-left: 4px solid;
+            transition: background 0.2s;
+        }
+
+        .alerte-item:hover {
+            background: #f3f4f6;
+        }
+
+        .alerte-item.critique { 
+            border-left-color: #ef4444;
+            background: #fef2f2;
+        }
+
+        .alerte-item.important { 
+            border-left-color: #f59e0b;
+            background: #fffbeb;
+        }
+
+        .alerte-item.info { 
+            border-left-color: #3b82f6;
+            background: #eff6ff;
+        }
+
+        .alerte-indicator {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            margin-top: 6px;
+            flex-shrink: 0;
+        }
+
+        .alerte-item.critique .alerte-indicator { background: #ef4444; }
+        .alerte-item.important .alerte-indicator { background: #f59e0b; }
+        .alerte-item.info .alerte-indicator { background: #3b82f6; }
+
+        .alerte-content {
+            flex: 1;
+        }
+
+        .alerte-title {
+            font-weight: 600;
+            font-size: 14px;
+            color: #1a202c;
+            margin-bottom: 4px;
+        }
+
+        .alerte-desc {
+            font-size: 13px;
+            color: #6b7280;
+        }
+
+        .alerte-badge {
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .alerte-item.critique .alerte-badge {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .alerte-item.important .alerte-badge {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .alerte-item.info .alerte-badge {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: #9ca3af;
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <h1>📊 Tableau de bord - Responsable Magasin</h1>
+        
+        <!-- KPIs Cards -->
+        <div class="kpis-grid">
+            <!-- Valeur totale du stock -->
+            <div class="kpi-card">
+                <div class="kpi-header">
+                    <div class="kpi-icon green">💶</div>
+                    <h3>Valeur totale du stock</h3>
+                </div>
+                <div class="kpi-value">{{ valeur_totale|floatformat:0 }} €</div>
+                <div class="kpi-change {% if variation_stock >= 0 %}positive{% else %}negative{% endif %}">
+                    {% if variation_stock >= 0 %}↗{% else %}↘{% endif %} {{ variation_stock|floatformat:1 }}%
+                </div>
+            </div>
+            
+            <!-- Articles en stock -->
+            <div class="kpi-card">
+                <div class="kpi-header">
+                    <div class="kpi-icon blue">📦</div>
+                    <h3>Articles en stock</h3>
+                </div>
+                <div class="kpi-value">{{ articles_stock }}</div>
+                <div class="kpi-change">+{{ nouveaux_articles }} cette semaine</div>
+            </div>
+            
+            <!-- Alertes actives -->
+            <div class="kpi-card">
+                <div class="kpi-header">
+                    <div class="kpi-icon orange">⚠️</div>
+                    <h3>Alertes actives</h3>
+                </div>
+                <div class="kpi-value">{{ total_alertes }}</div>
+                <div class="kpi-change critical">{{ alertes_critiques }} critiques</div>
+            </div>
+            
+            <!-- Taux de rotation -->
+            <div class="kpi-card">
+                <div class="kpi-header">
+                    <div class="kpi-icon purple">📈</div>
+                    <h3>Taux de rotation</h3>
+                </div>
+                <div class="kpi-value">{{ taux_rotation }}x</div>
+                <div class="kpi-change {% if variation_rotation >= 0 %}positive{% else %}negative{% endif %}">
+                    {% if variation_rotation >= 0 %}↗{% else %}↘{% endif %} {{ variation_rotation|floatformat:1 }}% vs mois dernier
+                </div>
+            </div>
+        </div>
+        
+        <!-- Répartition et Alertes -->
+        <div class="dashboard-grid">
+            <!-- Répartition du stock -->
+            <div class="dashboard-section">
+                <h2>Répartition du stock par famille</h2>
+                <p class="section-subtitle">Valeur et quantité par catégorie</p>
+                
+                {% if repartition %}
+                    {% for famille in repartition %}
+                    <div class="stock-famille">
+                        <div class="famille-header">
+                            <span class="famille-nom">{{ famille.id_article__famille }}</span>
+                            <span class="famille-valeur">{{ famille.valeur|floatformat:0 }} €</span>
+                        </div>
+                        <div class="progress-bar">
+    <div class="progress-fill" style="width: {{ famille.pourcentage }}%"></div>
+</div>
+                        <div class="famille-details">{{ famille.nombre_articles }} articles</div>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    <div class="empty-state">Aucune donnée disponible</div>
+                {% endif %}
+            </div>
+            
+            <!-- Alertes récentes -->
+            <div class="dashboard-section">
+                <h2>Alertes récentes</h2>
+                <p class="section-subtitle">Actions requises</p>
+                
+                {% if alertes_recentes %}
+                    {% for alerte in alertes_recentes %}
+                    <div class="alerte-item {{ alerte.classe }}">
+                        <div class="alerte-indicator"></div>
+                        <div class="alerte-content">
+                            <div class="alerte-title">{{ alerte.titre }}</div>
+                            <div class="alerte-desc">{{ alerte.description }}</div>
+                        </div>
+                        <span class="alerte-badge">{{ alerte.type }}</span>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    <div class="empty-state">✅ Aucune alerte</div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</body>
+</html>

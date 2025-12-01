@@ -1,0 +1,237 @@
+/* Styles généraux */
+.articles-container {
+  padding: 20px;
+}
+
+/* En-tête */
+.header-articles {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 20px;
+}
+
+.title-section h1 {
+  margin: 0;
+  color: #2c3e50;
+}
+
+.title-section p {
+  margin: 5px 0 0 0;
+  color: #7f8c8d;
+}
+
+.global-actions {
+  display: flex;
+  gap: 10px;
+}
+
+/* Boutons d'action */
+.btn-action {
+  padding: 10px 15px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background-color 0.3s;
+}
+
+.btn-analyse {
+  background: #3498db;
+  color: white;
+}
+
+.btn-analyse:hover {
+  background: #2980b9;
+}
+
+.btn-rapport {
+  background: #9b59b6;
+  color: white;
+}
+
+.btn-rapport:hover {
+  background: #8e44ad;
+}
+
+.btn-valorisation {
+  background: #e67e22;
+  color: white;
+}
+
+.btn-valorisation:hover {
+  background: #d35400;
+}
+
+.btn-action-small {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+  padding: 5px;
+}
+
+/* Barre d'actions contextuelle */
+.action-bar {
+  background: #ecf0f1;
+  padding: 15px;
+  border-radius: 5px;
+  margin-bottom: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.selection-info {
+  font-weight: bold;
+  color: #2c3e50;
+}
+
+.selection-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.btn-clear-selection {
+  background: #e74c3c;
+  color: white;
+  border: none;
+  padding: 5px 10px;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+/* Tableau */
+.table-articles {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 5px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.table-articles th,
+.table-articles td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid #ecf0f1;
+}
+
+.table-articles th {
+  background: #34495e;
+  color: white;
+  font-weight: 600;
+}
+
+.table-articles tr.selected {
+  background: #e8f4fd;
+}
+
+.table-articles tr:hover {
+  background: #f8f9fa;
+}
+
+/* Colonnes spécifiques */
+.col-checkbox {
+  width: 40px;
+  text-align: center;
+}
+
+.checkbox-all, .checkbox-item {
+  cursor: pointer;
+}
+
+.article-cell .article-nom {
+  font-weight: bold;
+  color: #2c3e50;
+}
+
+.article-cell .article-description {
+  font-size: 0.9em;
+  color: #7f8c8d;
+  margin-top: 2px;
+}
+
+/* Badges classe ABC */
+.badge-classe {
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 0.8em;
+  font-weight: bold;
+  color: white;
+}
+
+.classe-a { background: #e74c3c; }
+.classe-b { background: #f39c12; }
+.classe-c { background: #27ae60; }
+
+/* Modals */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background: white;
+  padding: 30px;
+  border-radius: 8px;
+  max-width: 600px;
+  width: 90%;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+
+.modal-actions {
+  margin-top: 20px;
+  text-align: right;
+}
+
+.btn-close {
+  background: #95a5a6;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.btn-close:hover {
+  background: #7f8c8d;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .header-articles {
+    flex-direction: column;
+    gap: 15px;
+  }
+  
+  .global-actions {
+    flex-wrap: wrap;
+  }
+  
+  .action-bar {
+    flex-direction: column;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  
+  .selection-actions {
+    flex-wrap: wrap;
+  }
+}

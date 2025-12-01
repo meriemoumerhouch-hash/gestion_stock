@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Rapport d'Audit Historique</title>
+    <style>
+        /* Styles pour l'impression PDF */
+        body { font-family: Arial, sans-serif; font-size: 10px; }
+        h1 { font-size: 16px; text-align: center; }
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        th, td { border: 1px solid #ccc; padding: 5px; text-align: left; vertical-align: top; }
+        th { background-color: #f2f2f2; font-weight: bold; }
+        .details { font-size: 8px; white-space: pre-wrap; word-break: break-all; max-width: 300px; overflow: hidden;}
+    </style>
+</head>
+<body>
+    <h1>Rapport d'Audit - Historique des Actions</h1>
+    <p>Généré le : {{ date_generation }}</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Date & Heure</th>
+                <th>Utilisateur</th>
+                <th>Action</th>
+                <th>Table</th>
+                <th>ID Entité</th>
+                <th>Détails des Champs</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for action in historique %}
+            <tr>
+                <td>{{ action.date_action|date:"d-m-Y H:i:s" }}</td>
+                <td>{{ action.utilisateur.username|default:"Système" }}</td>
+                <td>{{ action.get_type_action_display }}</td>
+                <td>{{ action.table_affectee }}</td>
+                <td>{{ action.id_entite_affectee|default:"N/A" }}</td>
+                <td>
+                    <pre class="details">{{ action.details_modifications|default:"Aucun détail" }}</pre>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>
